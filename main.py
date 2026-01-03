@@ -65,3 +65,8 @@ async def get_item(id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail="Item not found")
     return db_item
 
+@app.get("/all_players/", response_model=ItemResponse)
+async def get_all(db: Session = Depends(get_db)):
+    db_all = db.query(Item).all()
+    return db_all
+
